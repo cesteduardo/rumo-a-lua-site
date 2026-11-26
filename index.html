@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumo à Lua: uma capivara, um foguete de sucata e 384.400 km</title>
+<meta name="description" content="Jogo de foguete para PC. Monte o foguete peça por peça, pilote uma capivara entediada até a Lua de verdade e aguente o chefe tatu no rádio.">
+<meta property="og:title" content="Rumo à Lua">
+<meta property="og:description" content="Uma capivara com emprego, um foguete de sucata e 384.400 km.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#26232d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Rumo à <b>Lua</b></a>
+  <nav aria-label="Seções">
+    <a href="#firma">A firma</a>
+    <a href="#pecas">Peças</a>
+    <a href="#controles">Controles</a>
+    <a class="botao mini" href="#steam">Lista de desejos</a>
+  </nav>
+</header>
+
+<aside class="altimetro" aria-hidden="true">
+  <p class="km"><i>0</i><i>0</i><i>0</i><s>,</s><i>0</i><i>0</i><i>0</i><em>km</em></p>
+  <div class="regua"><span>Lua</span><div class="trilho"><b class="ponto"></b></div><span>Terra</span></div>
+</aside>
+
+<main id="inicio">
+  <section class="tela heroi" style="--t:0">
+    <h1><span>Rumo à</span> Lua</h1>
+    <p class="pilula">Fica só a 384.400 km.</p>
+    <div class="fala capi"><small>Capivara</small>Avisa o chefe que vou atrasar. Uns dias.</div>
+    <div class="acoes">
+      <button class="botao" type="button" data-pilotar>Pilotar agora</button>
+      <a class="botao claro" href="#steam">Lista de desejos</a>
+    </div>
+    <p class="rolar">Role a página para decolar</p>
+  </section>
+
+  <section class="tela" id="firma" style="--t:.2">
+    <div class="painel revela">
+      <p class="alt">Nas nuvens, 2 km</p>
+      <h2>Uma capivara com emprego</h2>
+      <p>Ela trabalha numa firma de foguetes de quintal. O chefe é um tatu de capacete que fala no rádio o voo inteiro. A meta da firma é chegar à Lua com sucata, fita e as moedas catadas no caminho.</p>
+      <div class="conversa">
+        <div class="fala tatu"><small>Tatu, o chefe</small>Se voltar sem a Lua, desconto do salário.</div>
+        <div class="fala capi"><small>Capivara</small>Que salário?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tela" id="pecas" style="--t:.48">
+    <div class="painel revela">
+      <p class="alt">Linha de Kármán, 100 km</p>
+      <h2>Peça por peça</h2>
+      <p>Bico, cápsula, tanque, aleta e motor mudam o peso, o arrasto e o jeito de voar. Depois é pintar, colar adesivo e dar nome ao casco. Sem combustível o foguete vira, cai, e a capivara salta de paraquedas com o bolso cheio de moedas.</p>
+      <ul class="numeros">
+        <li><b>360</b>peças</li>
+        <li><b>21</b>pesquisas</li>
+        <li><b>50</b>conquistas</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tela" id="controles" style="--t:.74">
+    <div class="painel revela">
+      <p class="alt">Órbita, 7.000 km</p>
+      <h2>Os controles</h2>
+      <dl class="teclas">
+        <dt><kbd>A</kbd><kbd>D</kbd> <kbd>←</kbd><kbd>→</kbd> ou mouse</dt><dd>Mexer o foguete</dd>
+        <dt><kbd>W</kbd> <kbd>↑</kbd> ou clique</dt><dd>Turbo nos motores laterais. Não gasta combustível.</dd>
+        <dt><kbd>F</kbd></dt><dd>Escudo de bolha</dd>
+        <dt><kbd>S</kbd></dt><dd>Soltar estágio</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Pausa</dd>
+      </dl>
+      <button class="botao" type="button" data-pilotar>Testar os controles aqui</button>
+    </div>
+  </section>
+
+  <section class="tela final" id="steam" style="--t:1">
+    <div class="painel revela">
+      <p class="alt">Lua, 384.400 km</p>
+      <h2>A Lua de verdade</h2>
+      <p>Distância real, marcos reais no caminho e um último voo de 30 a 60 minutos. Para PC, em breve na Steam.</p>
+      <div class="acoes">
+        <a class="botao" href="#steam">Lista de desejos na Steam</a>
+        <button class="botao claro" type="button" data-pilotar>Voar de novo</button>
+      </div>
+    </div>
+    <footer>Rumo à Lua, 2026. Cena desenhada em tempo real no seu navegador.</footer>
+  </section>
+</main>
+
+<div class="voo-hud" role="status">
+  <p>A e D, setas ou mouse para mexer. W, seta para cima ou clique para o turbo.</p>
+  <button class="botao mini claro" type="button" data-sair>Sair <kbd>Esc</kbd></button>
+</div>
+
+<div class="chegada painel" role="dialog" aria-labelledby="chegou">
+  <h2 id="chegou">Chegamos.</h2>
+  <p>No jogo, essa viagem leva de 30 a 60 minutos e o chefe reclama em todas.</p>
+  <div class="acoes">
+    <button class="botao" type="button" data-pilotar>Voar de novo</button>
+    <button class="botao claro" type="button" data-sair>Voltar ao site</button>
+  </div>
+</div>
+
+<p class="aviso-gpu">Seu navegador não liberou o WebGPU, então a cena animada não aparece. No Chrome ela roda inteira.</p>
+
+<script src="animations.js"></script>
+</body>
+</html>
